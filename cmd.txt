@@ -1,0 +1,1228 @@
+# ======================================================================
+# WINDOWS + RUST COMMAND REFERENCE
+# Run commands in PowerShell. Replace values in <...> before using them.
+# ======================================================================
+
+
+# ----------------------------------------------------------------------
+# 1. BASIC SHELL AND NAVIGATION
+# ----------------------------------------------------------------------
+
+# Print the current directory
+Get-Location
+pwd
+
+# List files and folders
+Get-ChildItem
+ls
+
+# List all files, including hidden files
+Get-ChildItem -Force
+
+# Change to a folder
+Set-Location C:\path\to\folder
+cd C:\path\to\folder
+
+# Go to the parent folder
+cd ..
+
+# Go to the user's home folder
+cd $HOME
+
+# Go to the previous folder
+cd -
+
+# Display a folder tree
+tree
+Get-ChildItem -Recurse
+
+# Create a folder
+New-Item -ItemType Directory -Name project-name
+mkdir project-name
+
+# Create an empty text file
+New-Item -ItemType File -Name main.rs
+
+# Remove a file
+Remove-Item main.rs
+
+# Remove an empty folder
+Remove-Item folder-name
+
+# Remove a folder and its contents (be careful)
+Remove-Item -Recurse -Force folder-name
+
+# Copy a file
+Copy-Item main.rs main-copy.rs
+
+# Move or rename a file
+Move-Item main.rs src\main.rs
+Move-Item old-name.rs new-name.rs
+
+# Copy a folder
+Copy-Item -Recurse source-folder destination-folder
+
+# Display the contents of a text file
+Get-Content main.rs
+type main.rs
+
+# Clear the terminal
+Clear-Host
+cls
+
+# Open the current folder in File Explorer
+explorer .
+
+# Open a file or folder with its default application
+Start-Process main.rs
+Start-Process .
+
+# Display help for a PowerShell command
+Get-Help Get-ChildItem
+Get-Command rustc
+
+# Search command history
+Get-History
+
+# Repeat the previous command
+#
+
+# Search text in files
+Select-String -Path *.rs -Pattern "fn "
+
+
+# ----------------------------------------------------------------------
+# 2. FIRST RUST COMMANDS
+# ----------------------------------------------------------------------
+
+# Check Rust compiler version
+rustc --version
+
+# Check Rust toolchain information
+rustc --version --verbose
+rustup show
+
+# Print Rust help
+rustc --help
+
+# Compile one Rust source file
+rustc main.rs
+
+# Compile with a custom output name
+rustc main.rs -o main.exe
+
+# Run a compiled Rust program
+.\main.exe
+
+# Compile with optimization for release/performance
+rustc -C opt-level=3 main.rs -o main.exe
+
+# Compile in debug mode with debug information
+rustc -g main.rs -o main.exe
+
+# Compile with warnings denied
+rustc -D warnings main.rs
+
+# Compile only for syntax/type checking
+rustc --emit metadata main.rs
+
+# Format Rust source code
+rustfmt main.rs
+
+# Format all Rust source files in the current project
+rustfmt src\main.rs src\lib.rs
+
+# Check formatting without changing files
+rustfmt --check src\main.rs
+
+# Ask rustfmt to use Cargo-style formatting
+cargo fmt
+
+
+# ----------------------------------------------------------------------
+# 3. RUST TOOLCHAIN AND RUSTUP
+# ----------------------------------------------------------------------
+
+# Install Rustup on Windows
+winget install --id Rustlang.Rustup
+
+# Update the stable toolchain
+rustup update
+
+# Update only the stable toolchain
+rustup update stable
+
+# Install a toolchain
+rustup toolchain install stable
+rustup toolchain install beta
+rustup toolchain install nightly
+
+# List installed toolchains
+rustup toolchain list
+
+# Set the default toolchain
+rustup default stable
+
+# Set a toolchain for the current directory
+rustup override set stable
+
+# Remove a directory override
+rustup override unset
+
+# Install a component
+rustup component add rustfmt
+rustup component add clippy
+rustup component add rust-src
+rustup component add rust-analyzer
+
+# List installed components
+rustup component list --installed
+
+# List available components
+rustup component list
+
+# Remove a component
+rustup component remove rustfmt
+
+# Install for a specific target
+rustup target add x86_64-pc-windows-msvc
+
+# Install Linux target support
+rustup target add x86_64-unknown-linux-gnu
+
+# List installed targets
+rustup target list --installed
+
+# List all supported targets
+rustup target list
+
+# Run rustup help
+rustup --help
+
+# Run rustup subcommand help
+rustup toolchain --help
+
+
+# ----------------------------------------------------------------------
+# 4. CARGO PROJECT CREATION
+# ----------------------------------------------------------------------
+
+# Create a binary/application project
+cargo new my-app
+
+# Create a library project
+cargo new my-library --lib
+
+# Create a binary project without Git initialization
+cargo new my-app --vcs none
+
+# Create a project directly in the current folder
+cargo init
+cargo init --name my-app
+cargo init --lib
+
+# Enter a project folder
+cd my-app
+
+# Display a project summary
+cargo metadata --no-deps
+
+# Locate the Cargo executable
+cargo --version
+
+# Print Cargo help
+cargo --help
+
+
+# ----------------------------------------------------------------------
+# 5. BUILDING AND RUNNING
+# ----------------------------------------------------------------------
+
+# Build a debug binary
+cargo build
+
+# Build and run a binary
+cargo run
+
+# Run a binary with command-line arguments
+cargo run -- arg1 arg2
+
+# Build an optimized release binary
+cargo build --release
+
+# Run the optimized release binary
+cargo run --release
+
+# Build quietly
+cargo build --quiet
+
+# Build with verbose compiler commands
+cargo build --verbose
+
+# Build a specific package in a workspace
+cargo build -p package-name
+
+# Run a specific binary
+cargo run --bin binary-name
+
+# Run an example
+cargo run --example example-name
+
+# Check whether code compiles without producing a binary
+cargo check
+
+# Check optimized code
+cargo check --release
+
+# Check all targets
+cargo check --all-targets
+
+# Check all workspace packages
+cargo check --workspace
+
+# Check only a package
+cargo check -p package-name
+
+# Build only the package's library
+cargo build --lib
+
+# Build all binary targets
+cargo build --bins
+
+# Build all example targets
+cargo build --examples
+
+# Build all test targets
+cargo build --tests
+
+# Build all benchmark targets
+cargo build --benches
+
+# Build all targets
+cargo build --all-targets
+
+# Build in offline mode
+cargo build --offline
+
+# Build using a custom Cargo configuration
+cargo build --config profile.dev.debug=true
+
+
+# ----------------------------------------------------------------------
+# 6. DEPENDENCIES
+# ----------------------------------------------------------------------
+
+# Search for a crate
+cargo search crate-name
+
+# Add a dependency
+cargo add serde
+
+# Add a dependency with a feature
+cargo add serde --features derive
+
+# Add a development dependency
+cargo add --dev serde_json
+
+# Add a build dependency
+cargo add --build cc
+
+# Add a dependency only for a target
+cargo add tokio --target windows
+
+# Add a local path dependency
+cargo add my-lib --path ../my-lib
+
+# Add a Git dependency
+cargo add my-lib --git https://github.com/user/my-lib.git
+
+# Add a pinned Git dependency
+cargo add my-lib --git https://github.com/user/my-lib.git --rev <commit-or-tag>
+
+# Remove a dependency
+cargo remove serde
+
+# Update all dependencies
+cargo update
+
+# Update one dependency
+cargo update -p serde
+
+# Update a dependency within a new SemVer-compatible range
+cargo update -p serde@1.0.1 --precise 1.0.200
+
+# Download dependencies
+cargo fetch
+
+# Download dependencies without network access
+cargo fetch --offline
+
+# Show dependency tree
+cargo tree
+
+# Show inverse dependencies
+cargo tree -i serde
+
+# Show duplicate dependencies
+cargo tree -d
+
+# Show dependency features
+cargo tree -e features
+
+# Show duplicate platform-specific dependencies
+cargo tree --target all
+
+# Check why a package is included
+cargo tree -i package-name
+
+# Display package information
+cargo info serde
+
+# Generate Cargo.lock for a library or application
+cargo generate-lockfile
+
+# Verify dependencies are locked
+cargo install --locked cargo-watch
+
+
+# ----------------------------------------------------------------------
+# 7. TESTING
+# ----------------------------------------------------------------------
+
+# Run unit and integration tests
+cargo test
+
+# Run tests in release mode
+cargo test --release
+
+# Run tests for a package
+cargo test -p package-name
+
+# Run a test whose name contains text
+cargo test substring
+
+# Run one exact test
+cargo test exact_test_name -- --exact
+
+# Run tests in parallel
+cargo test -- --test-threads=4
+
+# Run tests serially
+cargo test -- --test-threads=1
+
+# Show print output even when tests pass
+cargo test -- --nocapture
+
+# Run ignored tests
+cargo test -- --ignored
+
+# Run all tests, including ignored tests
+cargo test -- --include-ignored
+
+# Run documentation tests
+cargo test --doc
+
+# Run an integration test file
+cargo test --test integration_name
+
+# Run unit tests only
+cargo test --lib
+
+# Run tests for every workspace package
+cargo test --workspace
+
+# Run tests without loading dependencies
+cargo test --offline
+
+# Run the nextest test runner
+cargo nextest run
+
+# Run doctests with verbose output
+cargo test --doc -- --nocapture
+
+
+# ----------------------------------------------------------------------
+# 8. EXAMPLES, BENCHMARKS, AND DOCUMENTATION
+# ----------------------------------------------------------------------
+
+# Run a benchmark
+cargo bench
+
+# Run one benchmark
+cargo bench benchmark_name
+
+# Run an example from examples/example-name.rs
+cargo run --example example-name
+
+# Generate source documentation
+cargo doc
+
+# Generate and open documentation in a browser
+cargo doc --open
+
+# Generate documentation for dependencies
+cargo doc --document-private-items
+
+# Generate documentation for the whole workspace
+cargo doc --workspace --no-deps
+
+# Test documentation examples
+cargo test --doc
+
+
+# ----------------------------------------------------------------------
+# 9. FORMATTING, LINTING, AND QUALITY
+# ----------------------------------------------------------------------
+
+# Format the entire project
+cargo fmt
+
+# Check formatting
+cargo fmt --check
+
+# Format all workspace packages
+cargo fmt --all
+
+# Run Clippy
+cargo clippy
+
+# Deny all Clippy warnings
+cargo clippy -- -D warnings
+
+# Run Clippy for tests and examples
+cargo clippy --all-targets -- -D warnings
+
+# Run Clippy for every workspace package
+cargo clippy --workspace --all-targets -- -D warnings
+
+# Fix automatic lint suggestions
+cargo clippy --fix
+
+# Fix formatting automatically
+cargo fix
+
+# Fix edition migration issues
+cargo fix --edition
+
+# Fix all targets
+cargo fix --all-targets
+
+# Run Clippy while offline
+cargo clippy --offline
+
+# Run Rust compiler lints strictly
+cargo rustc -- -D warnings
+
+
+# ----------------------------------------------------------------------
+# 10. DEBUGGING AND PERFORMANCE
+# ----------------------------------------------------------------------
+
+# Build a debug binary with symbols
+cargo build
+
+# Run with debug symbols and logging
+cargo run
+
+# Show expanded macros
+cargo rustc -- -Zunpretty=expanded
+
+# Show the type information for compiler diagnostics
+cargo rustc -- -Z unstable-options
+
+# Increase compiler backtrace detail
+$env:RUST_BACKTRACE=1
+cargo run
+
+# Show full compiler backtrace
+$env:RUST_BACKTRACE=full
+cargo run
+
+# Remove the RUST_BACKTRACE environment variable
+Remove-Item Env:RUST_BACKTRACE
+
+# Enable logging if the application uses the log crate
+$env:RUST_LOG=debug
+cargo run
+
+# Enable trace logging
+$env:RUST_LOG=trace
+cargo run
+
+# Remove logging environment variable
+Remove-Item Env:RUST_LOG
+
+# Start a Windows debugger
+devenv .\target\debug\my-app.exe
+
+# Open a binary in WinDbg
+windbgx .\target\debug\my-app.exe
+
+# Profile using Windows Performance Recorder
+wpr -start GeneralProfile
+wpr -stop profile.etl
+
+# Time a PowerShell command
+Measure-Command { cargo run --release }
+
+
+# ----------------------------------------------------------------------
+# 11. WINDOWS ENVIRONMENT AND PROCESS COMMANDS
+# ----------------------------------------------------------------------
+
+# Show environment variables
+Get-ChildItem Env:
+
+# Get one environment variable
+$env:PATH
+
+# Set an environment variable for the current terminal
+$env:MY_VARIABLE="value"
+
+# Remove an environment variable
+Remove-Item Env:MY_VARIABLE
+
+# Set an environment variable permanently for the current user
+[Environment]::SetEnvironmentVariable("MY_VARIABLE", "value", "User")
+
+# Add Cargo's bin directory to the current session
+$env:PATH="$env:USERPROFILE\.cargo\bin;$env:PATH"
+
+# Show running processes
+Get-Process
+
+# Find a process
+Get-Process rustc
+
+# Stop a process by process ID
+Stop-Process -Id <PID>
+
+# Find listening ports
+netstat -ano
+
+# Find which process uses port 8080
+Get-NetTCPConnection -LocalPort 8080
+
+# Add a firewall rule for a local server
+New-NetFirewallRule -DisplayName "Rust server" -Direction Inbound -Protocol TCP -LocalPort 8080 -Action Allow
+
+# Remove the example firewall rule
+Remove-NetFirewallRule -DisplayName "Rust server"
+
+
+# ----------------------------------------------------------------------
+# 12. NETWORK AND HTTP COMMANDS
+# ----------------------------------------------------------------------
+
+# Test a hostname
+Test-NetConnection localhost
+
+# Test a server port
+Test-NetConnection localhost -Port 8080
+
+# Download a file
+Invoke-WebRequest https://example.com/file -OutFile file
+
+# Make a GET request
+Invoke-RestMethod https://example.com/api
+
+# Make a POST request
+$body = @{ name = "Rust" } | ConvertTo-Json
+Invoke-RestMethod -Method Post -Uri https://example.com/api -Body $body -ContentType "application/json"
+
+# Download with curl
+curl.exe https://example.com
+
+
+# ----------------------------------------------------------------------
+# 13. GIT BASICS
+# ----------------------------------------------------------------------
+
+# Check Git installation
+git --version
+
+# Configure the Git username
+git config --global user.name "Your Name"
+
+# Configure the Git email
+git config --global user.email "you@example.com"
+
+# Check Git configuration
+git config --list
+
+# Initialize a Git repository
+git init
+
+# Initialize a branch named main
+git init -b main
+
+# Clone a repository
+git clone https://github.com/user/repository.git
+
+# Clone into a custom folder
+git clone https://github.com/user/repository.git project-folder
+
+# Clone one branch
+git clone --branch main --single-branch https://github.com/user/repository.git
+
+# Check repository status
+git status
+
+# Show short repository status
+git status --short
+
+# Show changes
+git diff
+
+# Show staged changes
+git diff --cached
+
+# Show changes for one file
+git diff -- main.rs
+
+# Add one file
+git add main.rs
+
+# Add all changed and new files
+git add .
+
+# Add only tracked files
+git add -u
+
+# Unstage one file
+git restore --staged main.rs
+
+# Restore a file to the last commit
+git restore main.rs
+
+# Commit staged changes
+git commit -m "Describe the change"
+
+# Stage all tracked changes and commit
+git commit -am "Describe the change"
+
+# Show commit history
+git log
+
+# Show a compact commit history
+git log --oneline
+
+# Show commit history with branch graph
+git log --oneline --graph --decorate --all
+
+# Show one commit
+git show <commit-id>
+
+# Show changed files in a commit
+git show --stat <commit-id>
+
+
+# ----------------------------------------------------------------------
+# 14. BRANCHES AND REMOTES
+# ----------------------------------------------------------------------
+
+# List local branches
+git branch
+
+# List all branches
+git branch --all
+
+# Create a branch
+git branch feature-name
+
+# Create and switch to a branch
+git switch -c feature-name
+
+# Switch to a branch
+git switch main
+
+# Switch to the previous branch
+git switch -
+
+# Delete a local branch
+git branch -d feature-name
+
+# Force-delete a local branch
+git branch -D feature-name
+
+# Rename the current branch
+git branch -m new-name
+
+# List remote repositories
+git remote -v
+
+# Add an origin remote
+git remote add origin https://github.com/user/repository.git
+
+# Change the origin URL
+git remote set-url origin https://github.com/user/repository.git
+
+# Remove a remote
+git remote remove origin
+
+# Fetch remote changes
+git fetch
+
+# Fetch all remotes
+git fetch --all
+
+# Fetch and prune deleted remote branches
+git fetch --prune
+
+# Pull changes
+git pull
+
+# Pull with rebase
+git pull --rebase
+
+# Pull from a specific remote and branch
+git pull origin main
+
+# Push the current branch
+git push
+
+# Push and set upstream
+git push -u origin main
+
+# Push a new branch
+git push -u origin feature-name
+
+# Push all branches
+git push --all
+
+# Push tags
+git push --tags
+
+# Delete a remote branch
+git push origin --delete feature-name
+
+
+# ----------------------------------------------------------------------
+# 15. MERGES, REBASES, CHERRY-PICK, AND CONFLICTS
+# ----------------------------------------------------------------------
+
+# Merge a branch into the current branch
+git merge feature-name
+
+# Abort a merge
+git merge --abort
+
+# Rebase the current branch onto main
+git rebase main
+
+# Continue a rebase after resolving conflicts
+git rebase --continue
+
+# Skip the current rebase commit
+git rebase --skip
+
+# Abort a rebase
+git rebase --abort
+
+# Start interactive rebase for the latest commits
+git rebase -i HEAD~5
+
+# Cherry-pick a commit
+git cherry-pick <commit-id>
+
+# Continue cherry-picking
+git cherry-pick --continue
+
+# Abort cherry-picking
+git cherry-pick --abort
+
+# Show merge conflict files
+git diff --name-only --diff-filter=U
+
+# Accept the file from the current branch
+git checkout --ours main.rs
+
+# Accept the file from the incoming branch
+git checkout --theirs main.rs
+
+# Mark a conflicted file as resolved
+git add main.rs
+
+
+# ----------------------------------------------------------------------
+# 16. STASHES, TAGS, AND RESETS
+# ----------------------------------------------------------------------
+
+# Save uncommitted changes
+git stash
+
+# Save changes with a message
+git stash push -m "Work in progress"
+
+# Include untracked files in a stash
+git stash push -u
+
+# List stashes
+git stash list
+
+# Apply the latest stash without removing it
+git stash apply
+
+# Apply and remove the latest stash
+git stash pop
+
+# Show stash contents
+git stash show -p stash@{0}
+
+# Delete one stash
+git stash drop stash@{0}
+
+# Delete all stashes
+git stash clear
+
+# Create a lightweight tag
+git tag v1.0.0
+
+# Create an annotated tag
+git tag -a v1.0.0 -m "Version 1.0.0"
+
+# List tags
+git tag
+
+# Push one tag
+git push origin v1.0.0
+
+# Delete a local tag
+git tag -d v1.0.0
+
+# Reset a file to a commit
+git restore --source=<commit-id> main.rs
+
+# Move the current branch back one commit, keeping changes staged
+git reset --soft HEAD~1
+
+# Move the current branch back one commit, keeping changes unstaged
+git reset HEAD~1
+
+# Move the current branch back one commit and discard changes
+git reset --hard HEAD~1
+
+# Revert a commit with a new commit
+git revert <commit-id>
+
+
+# ----------------------------------------------------------------------
+# 17. CARGO WORKSPACES
+# ----------------------------------------------------------------------
+
+# Build all workspace members
+cargo build --workspace
+
+# Test all workspace members
+cargo test --workspace
+
+# Run one workspace package
+cargo run -p package-name
+
+# Check all workspace packages
+cargo check --workspace --all-targets
+
+# Add a package to the workspace
+cargo new package-name
+
+# Show workspace package metadata
+cargo metadata --format-version 1
+
+
+# ----------------------------------------------------------------------
+# 18. PUBLISHING AND RELEASES
+# ----------------------------------------------------------------------
+
+# Log in to crates.io
+cargo login
+
+# Package a crate for publishing
+cargo package
+
+# Build and inspect the package without uploading
+cargo package --list
+
+# Verify the packaged crate
+cargo package --allow-dirty
+
+# Dry-run publishing
+cargo publish --dry-run
+
+# Publish a crate
+cargo publish
+
+# Publish a workspace package
+cargo publish -p package-name
+
+# Install a binary crate
+cargo install crate-name
+
+# Install a binary with a fixed dependency resolution
+cargo install --locked crate-name
+
+# Install from a local folder
+cargo install --path .
+
+# Install from Git
+cargo install --git https://github.com/user/repository.git
+
+# List installed Cargo binaries
+cargo install --list
+
+# Uninstall a binary crate
+cargo uninstall crate-name
+
+# Build a release binary
+cargo build --release
+
+# Run the release binary
+.\target\release\my-app.exe
+
+# Create a source archive
+Compress-Archive -Path src, Cargo.toml, Cargo.lock, README.md -DestinationPath my-app.zip
+
+
+# ----------------------------------------------------------------------
+# 19. USEFUL CARGO SUBCOMMANDS
+# ----------------------------------------------------------------------
+
+# Watch source files and rerun tests
+cargo watch -x test
+
+# Watch and rerun the application
+cargo watch -x run
+
+# Watch and run Clippy
+cargo watch -x clippy
+
+# Audit dependencies for security vulnerabilities
+cargo audit
+
+# Upgrade direct dependencies
+cargo upgrade
+
+# Generate a call graph
+cargo bloat
+
+# Find binary bloat
+cargo bloat --release
+
+# Measure binary and dependency bloat
+cargo bloat --release --crates
+
+# Generate coverage information
+cargo llvm-cov
+
+# Generate an HTML coverage report
+cargo llvm-cov --html
+
+# Open coverage report
+cargo llvm-cov --open
+
+# Run a benchmark with Criterion
+cargo bench
+
+# Show outdated dependencies
+cargo outdated
+
+# Check dependency license information
+cargo deny check
+
+# Check duplicate licenses and advisories
+cargo deny check licenses advisories
+
+# Run a quick benchmark
+cargo criterion
+
+
+# ----------------------------------------------------------------------
+# 20. CROSS-COMPILATION
+# ----------------------------------------------------------------------
+
+# Add the Linux GNU target
+rustup target add x86_64-unknown-linux-gnu
+
+# Build for Linux from Windows
+cargo build --release --target x86_64-unknown-linux-gnu
+
+# Add the Linux MUSL target
+rustup target add x86_64-unknown-linux-musl
+
+# Build for Linux MUSL
+cargo build --release --target x86_64-unknown-linux-musl
+
+# Add the Windows GNU target
+rustup target add x86_64-pc-windows-gnu
+
+# Build for Windows GNU
+cargo build --release --target x86_64-pc-windows-gnu
+
+# Add ARM64 Windows support
+rustup target add aarch64-pc-windows-msvc
+
+# Build for ARM64 Windows
+cargo build --release --target aarch64-pc-windows-msvc
+
+# Add WebAssembly support
+rustup target add wasm32-unknown-unknown
+
+# Build a WebAssembly binary
+cargo build --release --target wasm32-unknown-unknown
+
+# Install WebAssembly build tools
+cargo install wasm-pack
+
+# Package a WebAssembly project
+wasm-pack build
+
+# Run a WebAssembly project in a browser
+wasm-pack build --target web
+
+
+# ----------------------------------------------------------------------
+# 21. DATABASES AND DEVELOPMENT TOOLS
+# ----------------------------------------------------------------------
+
+# Install Diesel CLI
+cargo install diesel_cli
+
+# Create Diesel migrations
+diesel setup
+diesel migration generate create_users
+
+# Run Diesel migrations
+diesel migration run
+
+# Undo the latest Diesel migration
+diesel migration revert
+
+# Install SQLx CLI
+cargo install sqlx-cli
+
+# Create SQLx migrations
+sqlx migrate add create_users
+
+# Run SQLx migrations
+sqlx migrate run
+
+# Revert the latest SQLx migration
+sqlx migrate revert
+
+# Generate SQLx query metadata
+cargo sqlx prepare
+
+
+# ----------------------------------------------------------------------
+# 22. MICROSOFT AND VISUAL STUDIO COMMANDS
+# ----------------------------------------------------------------------
+
+# Open Visual Studio Code in the current folder
+code .
+
+# Open a file in Visual Studio Code
+code main.rs
+
+# Open a new Visual Studio Code window
+code --new-window .
+
+# Install the Rust Analyzer extension
+code --install-extension rust-lang.rust-analyzer
+
+# Install the CodeLLDB debugger extension
+code --install-extension vadimcn.vscode-lldb
+
+# Install C/C++ build tools from Visual Studio
+winget install --id Microsoft.VisualStudio.2022.BuildTools
+
+# Open Developer PowerShell
+Start-Process "pwsh"
+
+# Find Visual Studio installations
+& "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -property installationPath
+
+
+# ----------------------------------------------------------------------
+# 23. PACKAGE MANAGER AND GENERAL WINDOWS TOOLS
+# ----------------------------------------------------------------------
+
+# Search for a package
+winget search rust
+
+# Install a package
+winget install --id Rustlang.Rustup
+
+# Upgrade an installed package
+winget upgrade --id Microsoft.PowerShell
+
+# Upgrade all packages
+winget upgrade --all
+
+# List installed packages
+winget list
+
+# Show package details
+winget show --id Rustlang.Rustup
+
+# Check for Windows updates
+Get-WindowsUpdate
+
+# Uninstall a package
+winget uninstall --id Package.Id
+
+
+# ----------------------------------------------------------------------
+# 24. COMMON OUTPUT REDIRECTION
+# ----------------------------------------------------------------------
+
+# Redirect output to a file
+cargo build > build.log
+
+# Append output to a file
+cargo build >> build.log
+
+# Redirect both output and errors
+cargo build *> build.log
+
+# Suppress normal output
+cargo build > $null
+
+# Show only error output
+cargo build 2>&1
+
+# Pipe output to another command
+cargo build 2>&1 | Out-Host
+
+# Pipe output to a text filter
+cargo test 2>&1 | Select-String "FAILED"
+
+
+# ----------------------------------------------------------------------
+# 25. CLEANING AND MAINTENANCE
+# ----------------------------------------------------------------------
+
+# Remove the target build directory
+cargo clean
+
+# Clean one package in a workspace
+cargo clean -p package-name
+
+# Clean only the release target
+cargo clean --release
+
+# Clean only one build target
+cargo clean --target x86_64-pc-windows-msvc
+
+# Remove unused Cargo registry packages and archives
+cargo cache clean-unref
+
+# Show Cargo home location
+cargo home
+
+# Show Cargo cache location
+cargo metadata --format-version 1
+
+# Update the Rust installation
+rustup update
+
+# Uninstall the Rust toolchain
+rustup self uninstall
