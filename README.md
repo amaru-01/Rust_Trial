@@ -1,1 +1,1 @@
-## Just having fun doing Rust
+## Just having fun learning Rust for my future projects
