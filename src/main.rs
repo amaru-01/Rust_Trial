@@ -1,11 +1,8 @@
-fn main() {
-   let mut num = 1;
+//Split by string
 
-   while num <= 10 {
-    if num % 2 == 0 {
-        println!("{} is even", num);
-    } else {
-        println!("{} is odd", num);
+fn main() {
+    let fruits = "apple,banana,cherry";
+    for fruit in fruits.split(",") {
+        println!("{}", fruit);
     }
-   }
 }
